@@ -1,0 +1,461 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		44F0EB08EFE3E3F9F9C8811F /* ShowdownHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBCD5BC71D3DAAA26C0D545C /* ShowdownHelperApp.swift */; };
+		5C3B9B4761937324688D709D /* Showdown Helper Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DA41C640018E2728E8482339 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */; };
+		E763DBC7406E3AB6F25835B8 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A7A4E3572F35C6984547B15F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55720E738704EC8C3C5FF222 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2883924B8FF47119F0C6083;
+			remoteInfo = "Showdown Helper Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D4972D0529D75031E1A35F70 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5C3B9B4761937324688D709D /* Showdown Helper Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Showdown Helper Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6067626007CFD3F0F1EE804 /* Showdown Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Showdown Helper.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		EBCD5BC71D3DAAA26C0D545C /* ShowdownHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowdownHelperApp.swift; sourceTree = "<group>"; };
+		FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1F867132CA7C787AF75BA262 = {
+			isa = PBXGroup;
+			children = (
+				598AC0315927DE33AC90CA5B /* Extension */,
+				EE2237339B307A6755A96A20 /* Host */,
+				68963302A4881155A2D9C2F0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		598AC0315927DE33AC90CA5B /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */,
+			);
+			name = Extension;
+			path = Native/Extension;
+			sourceTree = "<group>";
+		};
+		68963302A4881155A2D9C2F0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */,
+				B6067626007CFD3F0F1EE804 /* Showdown Helper.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EE2237339B307A6755A96A20 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */,
+				EBCD5BC71D3DAAA26C0D545C /* ShowdownHelperApp.swift */,
+			);
+			name = Host;
+			path = Native/Host;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A2883924B8FF47119F0C6083 /* Showdown Helper Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9C71C3B4BAEFBF2121553DE2 /* Build configuration list for PBXNativeTarget "Showdown Helper Extension" */;
+			buildPhases = (
+				A0660873DD8EFDB821FA3EBA /* Package Web Extension */,
+				77763C84067E53313753D676 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Showdown Helper Extension";
+			packageProductDependencies = (
+			);
+			productName = "Showdown Helper Extension";
+			productReference = 2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C643A33C8E30F193CFE2567F /* Showdown Helper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82384503631A1CB62380BB16 /* Build configuration list for PBXNativeTarget "Showdown Helper" */;
+			buildPhases = (
+				4C3BE3F27512D487FDFCE1E9 /* Sources */,
+				B157BC1E4C2EB551905062CF /* Resources */,
+				D4972D0529D75031E1A35F70 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E9B29766F509A99654814FA5 /* PBXTargetDependency */,
+			);
+			name = "Showdown Helper";
+			packageProductDependencies = (
+			);
+			productName = "Showdown Helper";
+			productReference = B6067626007CFD3F0F1EE804 /* Showdown Helper.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		55720E738704EC8C3C5FF222 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A2883924B8FF47119F0C6083 = {
+						DevelopmentTeam = F54NBB76Q7;
+						ProvisioningStyle = Automatic;
+					};
+					C643A33C8E30F193CFE2567F = {
+						DevelopmentTeam = F54NBB76Q7;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2AFC48F0B745E6B8196B7D12 /* Build configuration list for PBXProject "Showdown Helper" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1F867132CA7C787AF75BA262;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 68963302A4881155A2D9C2F0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C643A33C8E30F193CFE2567F /* Showdown Helper */,
+				A2883924B8FF47119F0C6083 /* Showdown Helper Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B157BC1E4C2EB551905062CF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA41C640018E2728E8482339 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A0660873DD8EFDB821FA3EBA /* Package Web Extension */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/WebExtension",
+			);
+			name = "Package Web Extension";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nweb=\"${SRCROOT}/WebExtension\"\nresources=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\nfor required in manifest.json bridge.js content.js tooltip.css; do\n  if [ ! -s \"${web}/${required}\" ]; then\n    echo \"error: Missing WebExtension/${required}. Build the JavaScript bundle before packaging.\"\n    exit 1\n  fi\ndone\n# Safari expects manifest.json in Resources itself. ditto copies\n# the contents of the source directory, including nested assets.\n/usr/bin/ditto \"${web}\" \"${resources}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4C3BE3F27512D487FDFCE1E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44F0EB08EFE3E3F9F9C8811F /* ShowdownHelperApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77763C84067E53313753D676 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E763DBC7406E3AB6F25835B8 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E9B29766F509A99654814FA5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2883924B8FF47119F0C6083 /* Showdown Helper Extension */;
+			targetProxy = A7A4E3572F35C6984547B15F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2280210A9D4953A7E717E052 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Native/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper.Extension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		52F91375F2B88E1940C9A01F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Native/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper.Extension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		82384BF61668473BAA791F1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		8894FB9ADFF1566DF605A033 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		97350DB4C4FC8BD00FE73ADE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = F54NBB76Q7;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E113614A585F50E8B3E67DD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = F54NBB76Q7;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2AFC48F0B745E6B8196B7D12 /* Build configuration list for PBXProject "Showdown Helper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97350DB4C4FC8BD00FE73ADE /* Debug */,
+				E113614A585F50E8B3E67DD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		82384503631A1CB62380BB16 /* Build configuration list for PBXNativeTarget "Showdown Helper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8894FB9ADFF1566DF605A033 /* Debug */,
+				82384BF61668473BAA791F1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9C71C3B4BAEFBF2121553DE2 /* Build configuration list for PBXNativeTarget "Showdown Helper Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2280210A9D4953A7E717E052 /* Debug */,
+				52F91375F2B88E1940C9A01F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 55720E738704EC8C3C5FF222 /* Project object */;
+}

@@ -1,0 +1,73 @@
+name: Showdown Helper
+options:
+  deploymentTarget:
+    macOS: "13.0"
+settings:
+  base:
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 1.0
+    SWIFT_VERSION: 5.0
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: Apple Development
+    DEVELOPMENT_TEAM: F54NBB76Q7
+    ENABLE_APP_SANDBOX: YES
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Showdown Helper:
+    type: application
+    platform: macOS
+    sources: [Native/Host]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hughbroome.ShowdownHelper
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+    dependencies:
+      - target: Showdown Helper Extension
+        embed: true
+  Showdown Helper Extension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Native/Extension
+        excludes: [Info.plist]
+    info:
+      path: Native/Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Showdown Helper
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hughbroome.ShowdownHelper.Extension
+        SKIP_INSTALL: YES
+    preBuildScripts:
+      - name: Package Web Extension
+        inputFiles:
+          - $(SRCROOT)/WebExtension
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          web="${SRCROOT}/WebExtension"
+          resources="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          for required in manifest.json bridge.js content.js tooltip.css; do
+            if [ ! -s "${web}/${required}" ]; then
+              echo "error: Missing WebExtension/${required}. Build the JavaScript bundle before packaging."
+              exit 1
+            fi
+          done
+          # Safari expects manifest.json in Resources itself. ditto copies
+          # the contents of the source directory, including nested assets.
+          /usr/bin/ditto "${web}" "${resources}"
+schemes:
+  Showdown Helper:
+    build:
+      targets:
+        Showdown Helper: all
