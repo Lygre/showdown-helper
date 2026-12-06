@@ -1,0 +1,33 @@
+/* Keep the native tooltip's colors, width and stacking context. Showdown
+   positions its bottom edge before the extension knows its final height. */
+#tooltipwrapper .tooltip[data-showdown-helper] {
+  translate: var(--sdh-x, 0px) var(--sdh-y, 0px);
+  box-sizing: border-box;
+  max-width: calc(100vw - 8px);
+  max-height: calc(100vh - 8px);
+  overflow-y: auto;
+}
+#tooltipwrapper .showdown-helper {
+  border-top: 1px solid currentColor;
+  border-top-color: color-mix(in srgb, currentColor 35%, transparent);
+  padding: 5px 6px 6px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: inherit;
+}
+#tooltipwrapper .showdown-helper strong { font-size: 13px; }
+#tooltipwrapper .showdown-helper dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 9px;
+  margin: 4px 0;
+}
+#tooltipwrapper .showdown-helper dt { font-weight: 600; }
+#tooltipwrapper .showdown-helper dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#tooltipwrapper .showdown-helper small { display: block; font-size: 11px; }
