@@ -44,8 +44,9 @@ function unavailable(snapshot, move) {
     return 'The defender has a Substitute. Its remaining HP determines how much of this attack reaches the defender.';
   if ((defender.ability === 'Disguise' && !defender.species.includes('Busted')) ||
       (defender.ability === 'Ice Face' && !defender.species.includes('Noice') && move.category === 'Physical')) {
-    if (!['Mold Breaker', 'Teravolt', 'Turboblaze'].includes(attacker.ability) &&
-        !['sunsteelstrike', 'moongeistbeam', 'photongeyser'].includes(move.id))
+    const bypasses = ['Mold Breaker', 'Teravolt', 'Turboblaze'].includes(attacker.ability) ||
+      ['sunsteelstrike', 'moongeistbeam', 'photongeyser'].includes(move.id);
+    if (!bypasses || defender.item === 'Ability Shield')
       return defender.ability + ' absorbs the first applicable hit while this form is intact.';
   }
   if ([['attacker', attacker], ['defender', defender]].some(([who, p]) =>
@@ -61,7 +62,11 @@ function moveOptions(move, snapshot, hits, stellar) {
   if (attacker.item === 'Scope Lens' || attacker.item === 'Razor Claw') criticalStage++;
   const options = {ability: attacker.ability, item: attacker.item, hits, isStellarFirstUse: stellar,
     isCrit: criticalStage >= 4 || hasEffect(attacker, 'laserfocus')};
-  if (fractionMoves.has(move.id) || move.id === 'endeavor') options.overrides = {basePower: 1};
+  if (fractionMoves.has(move.id) || move.id === 'endeavor') {
+    // A positive-power probe checks this move's actual type/flags without the
+    // calculator's built-in half-HP rounding (which yields zero against 1 HP).
+    options.overrides = {basePower: 1, name: 'Fixed damage check'};
+  }
   if (move.id === 'lastrespects') options.overrides = {basePower: 50 * (1 + Math.min(100, attacker.alliesFainted || 0))};
   if (move.id === 'ragefist') options.overrides = {basePower: 50 * (1 + Math.min(6, attacker.timesAttacked))};
   return options;
@@ -174,6 +179,8 @@ export function damagePreview(snapshot) {
   if (!defender.abilityKnown && !defender.ability) unknown.push('ability');
   if (unknown.length) notes.push('Unknown ' + unknown.join(' and ') + ' effects excluded.');
   if (['suckerpunch', 'thunderclap'].includes(move.id)) notes.push('Requires the target to be preparing an attack.');
+  if (['firstimpression', 'fakeout'].includes(move.id)) notes.push('Requires the user’s first turn after switching in.');
+  if (move.id === 'upperhand') notes.push('Requires the target to be preparing a qualifying priority attack.');
   if (move.id === 'futuresight' || move.id === 'doomdesire') notes.push('Assumes this matchup still applies when the attack lands.');
   return {title, rows, note: notes.join(' ')};
 }

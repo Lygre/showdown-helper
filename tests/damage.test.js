@@ -135,3 +135,23 @@ test('a known conditional critical stage, disguised state and copied stats use t
   assert.match(damagePreview(state).note, /stats cannot be determined/);
   assert.match(damagePreview(battle('Ice Spinner', {defender:{species:'Mimikyu', ability:'Disguise'}})).note, /absorbs/);
 });
+
+test('known Ability Shield preserves ability immunities against Mold Breaker; ordinary type immunity also survives', () => {
+  const state = battle('Earthquake', {attacker:{ability:'Mold Breaker'}, defender:{species:'Bronzong', ability:'Levitate'}});
+  assert.doesNotMatch(damagePreview(state).rows[0].value, /^0%/);
+  state.defender.item = 'Ability Shield';
+  assert.match(damagePreview(state).rows[0].value, /^0% · Levitate/);
+  state.defender = {...state.defender, species:'Corviknight', ability:'', item:''};
+  assert.match(damagePreview(state).rows[0].value, /^0%/);
+  const guarded = battle('Ice Spinner', {attacker:{ability:'Mold Breaker'},
+    defender:{species:'Mimikyu', ability:'Disguise', item:'Ability Shield'}});
+  assert.match(damagePreview(guarded).note, /Disguise absorbs/);
+});
+
+test('all three half-HP moves retain one damage at one HP and respect type immunities', () => {
+  for (const move of ['Super Fang','Ruination',"Nature's Madness"]) {
+    const state = battle(move, {defender:{hp:1,maxhp:357,hpExact:true}});
+    assert.equal(damagePreview(state).rows[0].value, '0.3%',move);
+  }
+  assert.match(damagePreview(battle('Super Fang', {defender:{teraType:'Ghost'}})).rows[0].value, /^0%/);
+});
