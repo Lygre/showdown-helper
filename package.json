@@ -1,0 +1,13 @@
+{
+  "name": "showdown-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node script/bundle.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {"node": ">=22.13.0"},
+  "dependencies": {"@smogon/calc": "0.12.0"},
+  "devDependencies": {"esbuild": "0.28.2", "jsdom": "29.1.1"}
+}
