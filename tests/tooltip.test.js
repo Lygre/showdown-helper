@@ -64,3 +64,20 @@ test('locked tooltips keep their owner and unlocked navigation follows the new r
     assert.equal(f.wrapper.textContent, 'Native info');
   } finally { f.stop(); }
 });
+
+test('keyboard navigation skips empty singles slots, ambiguous icons, and other formats', async () => {
+  const f = setup();
+  try {
+    const box = f.doc.createElement('div');
+    box.innerHTML = `<div id="room-battle-gen9ou-42">
+      <div class="has-tooltip" data-tooltip="activepokemon|0|0"></div>
+      <div class="has-tooltip" data-tooltip="activepokemon|0|1"></div>
+      <span class="has-tooltip" data-tooltip="pokemon|0|null"></span>
+      <span class="has-tooltip" data-tooltip="pokemon|1|3|illusion"></span>
+      <span class="has-tooltip" data-tooltip="pokemon|1|2"></span></div>
+      <div id="room-battle-gen9doublesou-43"><div class="has-tooltip" data-tooltip="activepokemon|0|0"></div></div>`;
+    f.doc.body.append(box);
+    await f.settle();
+    assert.deepEqual([...box.querySelectorAll('[tabindex]')].map(el => el.dataset.tooltip), ['activepokemon|0|0','pokemon|1|2']);
+  } finally { f.stop(); }
+});

@@ -1,3 +1,5 @@
+import {supportedFormat} from './formats.js';
+
 const triggerSelector = '.has-tooltip[data-tooltip]';
 const roomSelector = '[id^="room-battle-"]';
 const helpId = 'showdown-helper-description';
@@ -64,7 +66,11 @@ function prepareTargets(node) {
   const candidates = [...node.querySelectorAll(selector)];
   if (node.matches(selector)) candidates.push(node);
   for (const element of candidates) {
-    if (!element.closest(roomSelector)) continue;
+    const room = element.closest(roomSelector);
+    // The client creates hitboxes for three active slots per side even in
+    // singles. Empty slots and unidentified party icons are not focus targets.
+    if (!room || !supportedFormat(room.id.slice(5)) ||
+        !/^(activepokemon\|[01]\|0|pokemon\|[01]\|[0-5])$/.test(element.dataset.tooltip)) continue;
     element.tabIndex = 0;
     if (!element.hasAttribute('aria-label')) {
       element.setAttribute('aria-label', element.dataset.tooltip.startsWith('activepokemon|0') ?
@@ -97,7 +103,7 @@ export function installTooltipUI(window, lookup, previewFor) {
     const tip = doc.querySelector('#tooltipwrapper .tooltip');
     const descriptor = trigger?.dataset.tooltip || '';
     const type = descriptor.split('|', 1)[0];
-    if (!room?.isConnected || room.hidden || room.style.display === 'none' || !tip ||
+    if (!room?.isConnected || !supportedFormat(room.id.slice(5)) || room.hidden || room.style.display === 'none' || !tip ||
         !['activepokemon','pokemon','switchpokemon','move'].includes(type) || !tip.classList.contains('tooltip-' + type)) {
       clearSection();
       stopPolling();

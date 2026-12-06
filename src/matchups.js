@@ -20,7 +20,8 @@ function matchup(attack, pokemon, field) {
   const {ability, item, types, active} = pokemon;
   const volatiles = active ? pokemon.volatiles || [] : [];
   const gravity = active && field.isGravity;
-  const grounded = gravity || item === 'Iron Ball' || volatiles.includes('smackdown') || volatiles.includes('ingrain');
+  const forcedDown = gravity || volatiles.includes('smackdown') || volatiles.includes('ingrain');
+  const grounded = forcedDown || item === 'Iron Ball';
   let multiplier = 1;
   let cause = '';
   for (const type of new Set(types)) {
@@ -30,11 +31,17 @@ function matchup(attack, pokemon, field) {
     if (active && field.weather === 'Strong Winds' && type === 'Flying' && factor === 2) factor = 1;
     multiplier *= factor;
   }
+  // Iron Ball's own effectiveness callback neutralizes *both* defensive
+  // types of a Flying holder. Gravity, Ingrain and Smack Down bypass it.
+  if (!forcedDown && item === 'Iron Ball' && types.includes('Flying') && attack.name === 'Ground') {
+    multiplier = 1;
+    cause = item;
+  }
   if (multiplier === 0) return {multiplier, cause};
   if (attack.name === 'Ground' && !grounded) {
-    if (ability === 'Levitate' || item === 'Air Balloon' || volatiles.includes('magnetrise')) {
-      return {multiplier:0, cause: ability === 'Levitate' ? ability : item === 'Air Balloon' ? item : 'Magnet Rise'};
-    }
+    const airborne = ability === 'Levitate' ? ability : item === 'Air Balloon' ? item :
+      volatiles.includes('magnetrise') ? 'Magnet Rise' : volatiles.includes('telekinesis') ? 'Telekinesis' : '';
+    if (airborne) return {multiplier:0, cause:airborne};
   }
   if (abilityImmunities[ability] === attack.name || (ability === 'Wonder Guard' && multiplier <= 1)) {
     return {multiplier:0, cause:ability};

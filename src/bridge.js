@@ -1,14 +1,10 @@
 import {stellarFirstUse} from './bridge-stellar.js';
+import {historyFacts} from './bridge-history.js';
+import {supportedFormat} from './formats.js';
 
 // The only script running in Showdown's JS world. Read the same room, side and
 // slot as the native tooltip and return plain data. Never subscribe to Battle:
 // its single subscription belongs to the client's battle controls.
-const FORMATS = new Set([
-  'gen9randombattle', 'gen9unratedrandombattle', 'gen9randombattleblitz',
-  'gen9ou', 'gen9ubers', 'gen9uu', 'gen9ru', 'gen9nu', 'gen9pu', 'gen9zu',
-  'gen9lc', 'gen9monotype', 'gen9anythinggoes',
-]);
-const ROOM_ID = /^battle-([a-z0-9]+)-[0-9]+(?:-[a-z0-9]+)?$/;
 const STATS = ['atk', 'def', 'spa', 'spd', 'spe'];
 const WEATHER = {
   raindance: 'Rain', sunnyday: 'Sun', sandstorm: 'Sand', snowscape: 'Snow', snow: 'Snow',
@@ -28,8 +24,8 @@ function dexName(table, key) {
 
 function playerFormat(room) {
   const battle = room?.battle;
-  const format = ROOM_ID.exec(room?.id)?.[1];
-  if (!FORMATS.has(format) || !battle || battle.gen !== 9 || battle.gameType !== 'singles' ||
+  const format = supportedFormat(room?.id);
+  if (!format || !battle || battle.gen !== 9 || battle.gameType !== 'singles' ||
       battle.isReplay || battle.ended || battle.hardcoreMode || room.expired || room.battleEnded ||
       !room.side || room.side !== room.request?.side?.id || room.side !== battle.mySide?.sideid) return null;
   // Custom challenges can share the base room-ID prefix. The client retains
@@ -105,18 +101,26 @@ function pokemonData(battle, side, live, server, field) {
   const publicMoves = (live?.moveTrack || []).map(([move]) => move.replace(/^\*/, ''));
   const moves = (server?.moves || publicMoves).map(move => dexName(battle.dex.moves, move)).filter(Boolean);
   const paradox = volatiles.find(effect => /^(quarkdrive|protosynthesis)(atk|def|spa|spd|spe)$/.test(effect));
+  const history = historyFacts(battle);
+  const alteredStats = active ? [...(history?.stats[side.sideid] || [])] : [];
+  const itemKnown = !!server || !!heldItem || !!live?.prevItem;
+  const originalItem = history?.started && !history.itemsExchanged ?
+    (heldItem || dexName(battle.dex.items, live?.prevItem)) : undefined;
+  const originalAbility = !species.battleOnly && !volatiles.includes('transform') ?
+    dexName(battle.dex.abilities, current.baseAbility) : undefined;
   return {
     species: species.name, name: battle.ignoreNicks || (battle.ignoreOpponent && side !== battle.mySide) ?
       species.name : (current.name || species.name),
     level: current.level, types: [...new Set(types)], baseTypes: [...new Set(baseTypes)], teraType,
-    active, ability, item, heldItem, lastItem: dexName(battle.dex.items, live?.prevItem),
+    active, ability, item, heldItem, lastItem: dexName(battle.dex.items, live?.prevItem), originalItem, originalAbility,
     moves, gender: current.gender || 'N', status: current.status || '',
     hp: current.hp, maxhp: current.maxhp, hpExact: !!server || !!battle.reportExactHP,
     stats: server ? numericStats(server.stats, STATS) : undefined,
     boosts: active ? numericStats(live.boosts, [...STATS, 'accuracy', 'evasion']) : {},
     volatiles, grounded: active ? live.isGrounded(server) : undefined,
-    itemKnown: !!server || !!heldItem || !!live?.prevItem || itemSuppressed,
+    itemKnown, hasItem: current.item === '(exists)' ? true : (itemKnown ? !!heldItem : null),
     abilityKnown: !!server || !!rawAbility || volatiles.includes('gastroacid'),
+    statsUncertain: !!alteredStats.length || volatiles.includes('transform'), alteredStats,
     alliesFainted: side.faintCounter || 0, timesAttacked: live?.timesAttacked,
     lastMove: live?.lastMove || '', boostedStat: paradox?.slice(-3),
   };
@@ -197,7 +201,7 @@ export function installBridge(surface, getRooms) {
       if (typeof event.detail !== 'string' || event.detail.length > 1024) return;
       request = JSON.parse(event.detail);
       if (!request || !['number', 'string'].includes(typeof request.id) ||
-          typeof request.roomId !== 'string' || !ROOM_ID.test(request.roomId)) return;
+          typeof request.roomId !== 'string' || !supportedFormat(request.roomId)) return;
       const rooms = getRooms();
       if (rooms && Object.hasOwn(rooms, request.roomId)) {
         const room = rooms[request.roomId];

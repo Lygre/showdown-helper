@@ -187,3 +187,23 @@ test('Stellar marks spent types from confirmed hits and preserves uncertainty fo
   assert.equal(used('Ice Spinner', [tera, ice, hit, '|-ability|p1a: Kite|Normalize']), undefined);
   assert.equal(used('Ice Spinner', [tera,'|switch|p1a: Other|Dragonite, M|323/323',ice,hit]), true);
 });
+
+test('original set evidence and split-stat uncertainty reflect only the processed battle history', () => {
+  const {room, battle, foe} = fixture();
+  foe.active[0].item = 'Air Balloon';
+  battle.stepQueue = ['|start','|-activate|p1a: Kite|move: Guard Split|[of] p2a: Garchomp',
+    '|-item|p2a: Garchomp|Air Balloon|[from] move: Trick','|switch|p2a: New|Garchomp|100/100'];
+  battle.currentStep = 1;
+  const read = () => snapshotFor(room,'move|Ice Spinner|0');
+  assert.equal(read().defender.originalItem, 'Air Balloon');
+  assert.equal(read().attacker.originalAbility, 'Multiscale');
+  assert.equal(read().attacker.statsUncertain, false);
+  battle.currentStep = 3;
+  assert.equal(read().defender.originalItem, undefined);
+  assert.deepEqual(read().defender.alteredStats, ['def','spd']);
+  battle.currentStep = 4;
+  assert.equal(read().defender.statsUncertain, false);
+  assert.equal(read().attacker.statsUncertain, true);
+  battle.currentStep = 1;
+  assert.equal(read().attacker.statsUncertain, false);
+});

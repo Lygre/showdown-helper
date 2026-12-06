@@ -38,3 +38,9 @@ test('persistent bench typing ignores temporary battlefield effects', () => {
   assert.match(row(chart(['Water'], {active:false, ability:'Water Absorb'}), 'Immune · 0×'), /Water.*Water Absorb/);
   assert.equal(chart(['MissingType']), null);
 });
+
+test('Iron Ball makes Ground neutral against a Flying dual type until Gravity takes precedence', () => {
+  const holder = {item:'Iron Ball', grounded:true};
+  assert.match(row(chart(['Steel','Flying'], holder), 'Neutral · 1×'), /Ground \(Iron Ball\)/);
+  assert.match(row(chart(['Steel','Flying'], holder, {isGravity:true}), 'Weak · 2×'), /Ground/);
+});
