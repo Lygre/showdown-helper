@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Showdown Helper",
+  "version": "1.0.0",
+  "description": "Adds defensive matchups and local damage estimates to Pokémon Showdown battle tooltips.",
+  "icons": {"128": "icon-128.png"},
+  "browser_specific_settings": {"safari": {"strict_min_version": "18.0"}},
+  "content_scripts": [
+    {
+      "matches": ["https://play.pokemonshowdown.com/*"],
+      "world": "MAIN",
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://play.pokemonshowdown.com/*"],
+      "js": ["content.js"],
+      "css": ["tooltip.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

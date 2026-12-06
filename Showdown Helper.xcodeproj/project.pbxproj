@@ -7,10 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1B4BE0A30ABAB2BC030887AC /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = C005D0B2F3B49AB47840DF27 /* manifest.json */; };
+		311E90F309EBF573F0A8C72E /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = B0B0F2F123E62A0852190043 /* content.js */; };
 		44F0EB08EFE3E3F9F9C8811F /* ShowdownHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBCD5BC71D3DAAA26C0D545C /* ShowdownHelperApp.swift */; };
+		49743A0C577EBBB2A55664A8 /* tooltip.css in Resources */ = {isa = PBXBuildFile; fileRef = F7332CB232B627FCC2C6DCFE /* tooltip.css */; };
 		5C3B9B4761937324688D709D /* Showdown Helper Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		90A7F9EF788FA9962D4A06F0 /* Notices in Resources */ = {isa = PBXBuildFile; fileRef = 443824DFE105B1CC61859CCB /* Notices */; };
+		B2FFFBF5D3BB13A0F8D8346F /* bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = 95CC8A891A419C84A36CE0D8 /* bridge.js */; };
 		DA41C640018E2728E8482339 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */; };
 		E763DBC7406E3AB6F25835B8 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */; };
+		FE75B91C1090ACB1AD5019D3 /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 2E76AF2A426E8773D8A8E7B7 /* icon-128.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,8 +46,14 @@
 /* Begin PBXFileReference section */
 		0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
 		2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Showdown Helper Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E76AF2A426E8773D8A8E7B7 /* icon-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-128.png"; sourceTree = "<group>"; };
+		443824DFE105B1CC61859CCB /* Notices */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Notices; path = WebExtension/Notices; sourceTree = SOURCE_ROOT; };
+		95CC8A891A419C84A36CE0D8 /* bridge.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = bridge.js; sourceTree = "<group>"; };
+		B0B0F2F123E62A0852190043 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
 		B6067626007CFD3F0F1EE804 /* Showdown Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Showdown Helper.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C005D0B2F3B49AB47840DF27 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		EBCD5BC71D3DAAA26C0D545C /* ShowdownHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowdownHelperApp.swift; sourceTree = "<group>"; };
+		F7332CB232B627FCC2C6DCFE /* tooltip.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = tooltip.css; sourceTree = "<group>"; };
 		FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -49,8 +61,10 @@
 		1F867132CA7C787AF75BA262 = {
 			isa = PBXGroup;
 			children = (
+				443824DFE105B1CC61859CCB /* Notices */,
 				598AC0315927DE33AC90CA5B /* Extension */,
 				EE2237339B307A6755A96A20 /* Host */,
+				76BF800A2C47A4A349151564 /* WebExtension */,
 				68963302A4881155A2D9C2F0 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -73,6 +87,18 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		76BF800A2C47A4A349151564 /* WebExtension */ = {
+			isa = PBXGroup;
+			children = (
+				95CC8A891A419C84A36CE0D8 /* bridge.js */,
+				B0B0F2F123E62A0852190043 /* content.js */,
+				2E76AF2A426E8773D8A8E7B7 /* icon-128.png */,
+				C005D0B2F3B49AB47840DF27 /* manifest.json */,
+				F7332CB232B627FCC2C6DCFE /* tooltip.css */,
+			);
+			path = WebExtension;
+			sourceTree = "<group>";
+		};
 		EE2237339B307A6755A96A20 /* Host */ = {
 			isa = PBXGroup;
 			children = (
@@ -90,8 +116,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9C71C3B4BAEFBF2121553DE2 /* Build configuration list for PBXNativeTarget "Showdown Helper Extension" */;
 			buildPhases = (
-				A0660873DD8EFDB821FA3EBA /* Package Web Extension */,
 				77763C84067E53313753D676 /* Sources */,
+				C2E6E2A7132B005B61A1BAD8 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -172,31 +198,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		A0660873DD8EFDB821FA3EBA /* Package Web Extension */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
+		C2E6E2A7132B005B61A1BAD8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/WebExtension",
-			);
-			name = "Package Web Extension";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)",
+				90A7F9EF788FA9962D4A06F0 /* Notices in Resources */,
+				B2FFFBF5D3BB13A0F8D8346F /* bridge.js in Resources */,
+				311E90F309EBF573F0A8C72E /* content.js in Resources */,
+				FE75B91C1090ACB1AD5019D3 /* icon-128.png in Resources */,
+				1B4BE0A30ABAB2BC030887AC /* manifest.json in Resources */,
+				49743A0C577EBBB2A55664A8 /* tooltip.css in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "set -eu\nweb=\"${SRCROOT}/WebExtension\"\nresources=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\nfor required in manifest.json bridge.js content.js tooltip.css; do\n  if [ ! -s \"${web}/${required}\" ]; then\n    echo \"error: Missing WebExtension/${required}. Build the JavaScript bundle before packaging.\"\n    exit 1\n  fi\ndone\n# Safari expects manifest.json in Resources itself. ditto copies\n# the contents of the source directory, including nested assets.\n/usr/bin/ditto \"${web}\" \"${resources}\"\n";
 		};
-/* End PBXShellScriptBuildPhase section */
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		4C3BE3F27512D487FDFCE1E9 /* Sources */ = {

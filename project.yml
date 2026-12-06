@@ -33,6 +33,13 @@ targets:
     sources:
       - path: Native/Extension
         excludes: [Info.plist]
+      # The manifest and bundled scripts must sit directly in appex Resources.
+      - path: WebExtension
+        excludes: [Notices]
+        buildPhase: resources
+      - path: WebExtension/Notices
+        type: folder
+        buildPhase: resources
     info:
       path: Native/Extension/Info.plist
       properties:
@@ -46,26 +53,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hughbroome.ShowdownHelper.Extension
         SKIP_INSTALL: YES
-    preBuildScripts:
-      - name: Package Web Extension
-        inputFiles:
-          - $(SRCROOT)/WebExtension
-        outputFiles:
-          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)
-        basedOnDependencyAnalysis: false
-        script: |
-          set -eu
-          web="${SRCROOT}/WebExtension"
-          resources="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
-          for required in manifest.json bridge.js content.js tooltip.css; do
-            if [ ! -s "${web}/${required}" ]; then
-              echo "error: Missing WebExtension/${required}. Build the JavaScript bundle before packaging."
-              exit 1
-            fi
-          done
-          # Safari expects manifest.json in Resources itself. ditto copies
-          # the contents of the source directory, including nested assets.
-          /usr/bin/ditto "${web}" "${resources}"
 schemes:
   Showdown Helper:
     build:
