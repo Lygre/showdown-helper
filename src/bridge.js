@@ -11,6 +11,10 @@ const WEATHER = {
   hail: 'Hail', desolateland: 'Harsh Sunshine', primordialsea: 'Heavy Rain', deltastream: 'Strong Winds',
 };
 const TERRAINS = {electricterrain:'Electric', grassyterrain:'Grassy', mistyterrain:'Misty', psychicterrain:'Psychic'};
+// These items retain their effects on a Klutz holder in SV. The client Dex
+// omits the simulator's ignoreKlutz flag from its Item representation.
+const KLUTZ_EXEMPT = new Set(['Ability Shield', 'Macho Brace', 'Power Anklet', 'Power Band',
+  'Power Belt', 'Power Bracer', 'Power Lens', 'Power Weight']);
 
 function id(value) {
   return typeof value === 'string' ? value.toLowerCase().replace(/[^a-z0-9]/g, '') : '';
@@ -93,11 +97,25 @@ function pokemonData(battle, side, live, server, field) {
   const volatiles = active ? [
     ...Object.keys(live.volatiles), ...Object.keys(live.turnstatuses || {}), ...Object.keys(live.movestatuses || {}),
   ] : [];
-  const rawAbility = current.ability || current.baseAbility;
-  const ability = dexName(battle.dex.abilities, active ? live.effectiveAbility(server) : rawAbility);
+  const rawAbility = server?.ability || live?.ability || current.baseAbility;
   const heldItem = dexName(battle.dex.items, current.item);
-  const itemSuppressed = active && (field.isMagicRoom || volatiles.includes('embargo') || ability === 'Klutz');
+  const itemDisabled = active && (field.isMagicRoom || volatiles.includes('embargo'));
+  let ability = dexName(battle.dex.abilities, active ? live.effectiveAbility(server) : rawAbility);
+  // The classic client's effectiveAbility also suppresses Gas itself and
+  // Shield-protected abilities. Both survive Gas in the simulator.
+  if (active && !ability && rawAbility && !live.fainted && !volatiles.includes('gastroacid') &&
+      battle.ngasActive?.()) {
+    const raw = battle.dex.abilities.get(rawAbility);
+    if (raw?.exists && !(volatiles.includes('transform') && raw.flags?.notransform) &&
+        (raw.name === 'Neutralizing Gas' || (heldItem === 'Ability Shield' && !itemDisabled))) {
+      ability = raw.name;
+    }
+  }
+  const itemSuppressed = itemDisabled || (ability === 'Klutz' && !KLUTZ_EXEMPT.has(heldItem));
   const item = itemSuppressed ? '' : heldItem;
+  let grounded = active ? live.isGrounded(server) : undefined;
+  if (active && ability === 'Levitate' && item === 'Ability Shield' && !field.isGravity &&
+      !volatiles.includes('ingrain') && !volatiles.includes('smackdown')) grounded = false;
   const publicMoves = (live?.moveTrack || []).map(([move]) => move.replace(/^\*/, ''));
   const moves = (server?.moves || publicMoves).map(move => dexName(battle.dex.moves, move)).filter(Boolean);
   const paradox = volatiles.find(effect => /^(quarkdrive|protosynthesis)(atk|def|spa|spd|spe)$/.test(effect));
@@ -117,7 +135,7 @@ function pokemonData(battle, side, live, server, field) {
     hp: current.hp, maxhp: current.maxhp, hpExact: !!server || !!battle.reportExactHP,
     stats: server ? numericStats(server.stats, STATS) : undefined,
     boosts: active ? numericStats(live.boosts, [...STATS, 'accuracy', 'evasion']) : {},
-    volatiles, grounded: active ? live.isGrounded(server) : undefined,
+    volatiles, grounded,
     itemKnown, hasItem: current.item === '(exists)' ? true : (itemKnown ? !!heldItem : null),
     abilityKnown: !!server || !!rawAbility || volatiles.includes('gastroacid'),
     statsUncertain: !!alteredStats.length || volatiles.includes('transform'), alteredStats,
@@ -172,13 +190,14 @@ export function snapshotFor(room, descriptor) {
       !active?.moves?.some(move => id(move.move) === id(moveMatch[1]))) return null;
   const own = battle.myPokemon?.[0], live = battle.nearSide.active[0], target = battle.farSide.active[0];
   if (!own?.active || !own.stats || !live || live.fainted || !target || target.fainted) return null;
-  const move = dexName(battle.dex.moves, moveMatch[1]);
+  const moveData = battle.dex.moves.get(moveMatch[1]);
+  const move = moveData?.exists ? moveData.name : '';
   const attacker = pokemonData(battle, battle.nearSide, live, own, field);
   const defender = pokemonData(battle, battle.farSide, target, undefined, field);
   if (!move || !attacker || !defender) return null;
   const checkbox = room.el?.querySelector('input[name="terastallize"]');
   const pendingTera = checkbox?.checked && typeof active.canTerastallize === 'string' ? active.canTerastallize : null;
-  return {kind: 'move', format, move, attacker, defender, field, pendingTera,
+  return {kind: 'move', format, move, moveCritRatio: moveData.critRatio ?? 1, attacker, defender, field, pendingTera,
     stellarFirstUse: stellarFirstUse(battle, attacker, move, pendingTera)};
 }
 

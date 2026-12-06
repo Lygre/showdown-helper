@@ -81,3 +81,25 @@ test('keyboard navigation skips empty singles slots, ambiguous icons, and other 
     assert.deepEqual([...box.querySelectorAll('[tabindex]')].map(el => el.dataset.tooltip), ['activepokemon|0|0','pokemon|1|2']);
   } finally { f.stop(); }
 });
+
+test('an open tooltip refreshes in place on a battle-state change and clears on disconnect', async () => {
+  const f = setup();
+  try {
+    // The server can update its in-memory request without replacing a button.
+    // Drive one interval tick explicitly to keep the regression deterministic.
+    let tick;
+    f.window.setInterval = callback => { tick = callback; return 42; };
+    f.hover(f.buttons[0]);
+    await f.settle();
+    f.state.value = 'changed after Tera';
+    tick();
+    await f.settle();
+    assert.match(f.wrapper.textContent, /changed after Tera/);
+    assert.equal(f.wrapper.querySelectorAll('.showdown-helper').length, 1);
+    f.state.valid = false;
+    tick();
+    await f.settle();
+    assert.equal(f.wrapper.textContent, 'Native info');
+    assert.equal(f.buttons[0].getAttribute('aria-describedby'), 'native');
+  } finally { f.stop(); }
+});

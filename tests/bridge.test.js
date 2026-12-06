@@ -16,8 +16,8 @@ function fixture(player = 0) {
   const dex = {
     species: {get(key) { const data = names[id(key)]; return {name: data?.[0], types: data?.[1], exists: !!data}; }},
     moves: {get(key) { return lookup({icespinner: 'Ice Spinner', roost: 'Roost', earthquake: 'Earthquake'}, key); }},
-    items: {get(key) { return lookup({heavydutyboots: 'Heavy-Duty Boots', airballoon: 'Air Balloon'}, key); }},
-    abilities: {get(key) { return lookup({multiscale: 'Multiscale', levitate: 'Levitate'}, key); }},
+    items: {get(key) { return lookup({heavydutyboots: 'Heavy-Duty Boots', airballoon: 'Air Balloon', abilityshield: 'Ability Shield'}, key); }},
+    abilities: {get(key) { return lookup({multiscale: 'Multiscale', levitate: 'Levitate', neutralizinggas: 'Neutralizing Gas', klutz: 'Klutz'}, key); }},
   };
   const sides = [0, 1].map(n => ({n, sideid: 'p' + (n + 1), pokemon: [], active: [], sideConditions: {}, faintCounter: 0}));
   const mine = sides[player], foe = sides[1 - player];
@@ -206,4 +206,33 @@ test('original set evidence and split-stat uncertainty reflect only the processe
   assert.equal(read().attacker.statsUncertain, true);
   battle.currentStep = 1;
   assert.equal(read().attacker.statsUncertain, false);
+});
+
+test('confirmed Ability Shield and Gas survive Neutralizing Gas while Magic Room and Gastro Acid disable protection', () => {
+  const {room, battle, own, mine, foe} = fixture();
+  own.item = 'abilityshield';
+  own.ability = 'levitate';
+  battle.ngasActive = () => true;
+  foe.active[0].ability = 'Neutralizing Gas';
+  // Reproduce the deployed client's blanket Gas suppression.
+  mine.active[0].effectiveAbility = foe.active[0].effectiveAbility = () => '';
+  mine.active[0].isGrounded = () => true;
+  const read = () => snapshotFor(room, 'move|Ice Spinner|0');
+  assert.equal(read().attacker.ability, 'Levitate');
+  assert.equal(read().attacker.grounded, false);
+  assert.equal(read().defender.ability, 'Neutralizing Gas');
+  mine.active[0].volatiles.gastroacid = ['gastroacid'];
+  assert.equal(read().attacker.ability, '');
+  delete mine.active[0].volatiles.gastroacid;
+  own.ability = 'klutz';
+  assert.equal(read().attacker.item, 'Ability Shield');
+  battle.pseudoWeather = [['Magic Room', 0, 0]];
+  assert.equal(read().attacker.ability, '');
+  assert.equal(read().attacker.item, '');
+});
+
+test('damage snapshots retain the native move critical-hit stage', () => {
+  const {room, battle} = fixture();
+  battle.dex.moves.get = name => ({name, exists:true, critRatio:2});
+  assert.equal(snapshotFor(room, 'move|Ice Spinner|0').moveCritRatio, 2);
 });
