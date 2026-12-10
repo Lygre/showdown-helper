@@ -1,33 +1,72 @@
-/* Keep the native tooltip's colors, width and stacking context. Showdown
-   positions its bottom edge before the extension knows its final height. */
+/* Showdown positions its single wrapper before the helper is rendered. Size
+   and translate only the enhanced card, in the visible part of the viewport. */
 #tooltipwrapper .tooltip[data-showdown-helper] {
+  --sdh-safe-top: env(safe-area-inset-top, 0px);
+  --sdh-safe-right: env(safe-area-inset-right, 0px);
+  --sdh-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sdh-safe-left: env(safe-area-inset-left, 0px);
   translate: var(--sdh-x, 0px) var(--sdh-y, 0px);
   box-sizing: border-box;
-  max-width: calc(100vw - 8px);
-  max-height: calc(100vh - 8px);
-  overflow-y: auto;
+  max-width: var(--sdh-width, calc(100vw - 8px));
+  max-height: var(--sdh-height, calc(100dvh - 8px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
 }
 #tooltipwrapper .showdown-helper {
-  border-top: 1px solid currentColor;
-  border-top-color: color-mix(in srgb, currentColor 35%, transparent);
-  padding: 5px 6px 6px;
+  --sdh-rule: color-mix(in srgb, currentColor 35%, transparent);
+  border-top: 1px solid var(--sdh-rule);
+  padding: 0.35em 0.5em 0.5em;
   font: inherit;
-  font-size: 12px;
+  font-size: 0.8rem;
   line-height: 1.4;
   color: inherit;
 }
-#tooltipwrapper .showdown-helper strong { font-size: 13px; }
+#tooltipwrapper .showdown-helper h3 {
+  margin: 0;
+  font-size: 1.05em;
+}
 #tooltipwrapper .showdown-helper dl {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 2px 9px;
-  margin: 4px 0;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 0.15em 0.65em;
+  margin: 0.3em 0;
 }
 #tooltipwrapper .showdown-helper dt { font-weight: 600; }
 #tooltipwrapper .showdown-helper dd {
   margin: 0;
-  text-align: right;
-  overflow-wrap: anywhere;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
-#tooltipwrapper .showdown-helper small { display: block; font-size: 11px; }
+#tooltipwrapper .showdown-helper small { display: block; font-size: 0.9em; }
+#tooltipwrapper .showdown-helper :is(dl, small):empty { display: none; }
+
+/* A held touch exposes a scrollable, read-only card. Keep the site's own
+   text in DOM order after the result and use a single column when zoomed. */
+#tooltipwrapper .tooltip[data-showdown-helper="touch"] {
+  container-type: inline-size;
+}
+#tooltipwrapper .tooltip[data-showdown-helper="touch"] .showdown-helper {
+  border-top: 0;
+  border-bottom: 1px solid var(--sdh-rule);
+  padding: 0.55em 0.7em;
+  font-size: 1rem;
+}
+#tooltipwrapper .showdown-helper-dismiss {
+  display: block;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  margin: 0.3em 0 0 auto;
+  padding: 0 0.6em;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--sdh-rule);
+  border-radius: 0.35em;
+}
+@container (max-width: 18rem) {
+  #tooltipwrapper .showdown-helper dl { grid-template-columns: minmax(0, 1fr); }
+  #tooltipwrapper .showdown-helper dd { text-align: start; }
+  #tooltipwrapper .showdown-helper dt:not(:first-child) { margin-top: 0.2em; }
+}

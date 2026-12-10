@@ -2,6 +2,7 @@ name: Showdown Helper
 options:
   deploymentTarget:
     macOS: "13.0"
+    iOS: "18.0"
 settings:
   base:
     CURRENT_PROJECT_VERSION: 1
@@ -10,9 +11,27 @@ settings:
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: Apple Development
     DEVELOPMENT_TEAM: F54NBB76Q7
-    ENABLE_APP_SANDBOX: YES
-    ENABLE_HARDENED_RUNTIME: YES
+    "ENABLE_APP_SANDBOX[sdk=macosx*]": YES
+    "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+targetTemplates:
+  Safari Web Extension:
+    type: app-extension
+    sources:
+      - path: Native/Extension
+        excludes: [Info.plist]
+      # Safari expects the manifest and scripts at the extension's resource root.
+      - path: WebExtension
+        excludes: [Notices]
+        buildPhase: resources
+      - path: WebExtension/Notices
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        INFOPLIST_FILE: Native/Extension/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.hughbroome.ShowdownHelper.Extension
+        SKIP_INSTALL: YES
 targets:
   Showdown Helper:
     type: application
@@ -28,33 +47,69 @@ targets:
       - target: Showdown Helper Extension
         embed: true
   Showdown Helper Extension:
-    type: app-extension
+    templates: [Safari Web Extension]
     platform: macOS
+  Showdown Helper iOS:
+    type: application
+    platform: iOS
     sources:
-      - path: Native/Extension
+      - path: Native/MobileHost
         excludes: [Info.plist]
-      # The manifest and bundled scripts must sit directly in appex Resources.
-      - path: WebExtension
-        excludes: [Notices]
-        buildPhase: resources
-      - path: WebExtension/Notices
-        type: folder
-        buildPhase: resources
+      - path: Native/Host/Assets.xcassets
     info:
-      path: Native/Extension/Info.plist
+      path: Native/MobileHost/Info.plist
       properties:
         CFBundleDisplayName: Showdown Helper
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleShortVersionString: $(MARKETING_VERSION)
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.Safari.web-extension
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+        ExtensionTeamIdentifier: $(DEVELOPMENT_TEAM)
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hughbroome.ShowdownHelper.Extension
-        SKIP_INSTALL: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.hughbroome.ShowdownHelper
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+    dependencies:
+      - target: Showdown Helper Extension iOS
+        embed: true
+  Showdown Helper Extension iOS:
+    templates: [Safari Web Extension]
+    platform: iOS
+    settings:
+      base:
+        # The web manifest references a standard PNG inside the extension.
+        COMPRESS_PNG_FILES: NO
+        STRIP_PNG_TEXT: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+  Showdown Helper Mobile Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [tests/Mobile]
+    dependencies:
+      - target: Showdown Helper iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hughbroome.ShowdownHelper.MobileTests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Showdown Helper iOS.app/Showdown Helper iOS
+        BUNDLE_LOADER: $(TEST_HOST)
 schemes:
   Showdown Helper:
     build:
       targets:
         Showdown Helper: all
+  Showdown Helper iOS:
+    build:
+      targets:
+        Showdown Helper iOS: all
+    test:
+      targets:
+        - Showdown Helper Mobile Tests

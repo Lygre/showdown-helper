@@ -7,19 +7,44 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		13BB3A6572249BB457D987BB /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = B0B0F2F123E62A0852190043 /* content.js */; };
+		1A116376AEB6E4413454681D /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 2E76AF2A426E8773D8A8E7B7 /* icon-128.png */; };
 		1B4BE0A30ABAB2BC030887AC /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = C005D0B2F3B49AB47840DF27 /* manifest.json */; };
 		311E90F309EBF573F0A8C72E /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = B0B0F2F123E62A0852190043 /* content.js */; };
 		44F0EB08EFE3E3F9F9C8811F /* ShowdownHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBCD5BC71D3DAAA26C0D545C /* ShowdownHelperApp.swift */; };
 		49743A0C577EBBB2A55664A8 /* tooltip.css in Resources */ = {isa = PBXBuildFile; fileRef = F7332CB232B627FCC2C6DCFE /* tooltip.css */; };
+		571EEC61421E5130BA447242 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */; };
 		5C3B9B4761937324688D709D /* Showdown Helper Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7201D9A5A76052BA7B8980EF /* PackagedExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB85C68FFE9565837D2D5689 /* PackagedExtensionTests.swift */; };
 		90A7F9EF788FA9962D4A06F0 /* Notices in Resources */ = {isa = PBXBuildFile; fileRef = 443824DFE105B1CC61859CCB /* Notices */; };
+		987C7718AD43E1FF0F78E4CF /* ShowdownHelperMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E15229C48D0F2A7564F844 /* ShowdownHelperMobileApp.swift */; };
+		98EA061F0AB6208F8ABF6693 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = C005D0B2F3B49AB47840DF27 /* manifest.json */; };
 		B2FFFBF5D3BB13A0F8D8346F /* bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = 95CC8A891A419C84A36CE0D8 /* bridge.js */; };
+		C0413361F32DF982FD4869C6 /* tooltip.css in Resources */ = {isa = PBXBuildFile; fileRef = F7332CB232B627FCC2C6DCFE /* tooltip.css */; };
+		CB9B4EB570E6FBF881B82199 /* bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = 95CC8A891A419C84A36CE0D8 /* bridge.js */; };
+		D6B030470BABA1875D19B626 /* Showdown Helper Extension iOS.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ADDAE67E05FC35BEFA337A88 /* Showdown Helper Extension iOS.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DA41C640018E2728E8482339 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */; };
+		DBAFCF7C8AB126ED26AB7FFD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */; };
+		E4C08AA75AB278C32B37535F /* Notices in Resources */ = {isa = PBXBuildFile; fileRef = 443824DFE105B1CC61859CCB /* Notices */; };
 		E763DBC7406E3AB6F25835B8 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */; };
 		FE75B91C1090ACB1AD5019D3 /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 2E76AF2A426E8773D8A8E7B7 /* icon-128.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		17BC4C477C650CD58201B751 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55720E738704EC8C3C5FF222 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 72E5AF60E7412F622D976269;
+			remoteInfo = "Showdown Helper iOS";
+		};
+		26F8F3135E9063AFE0574AF9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55720E738704EC8C3C5FF222 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B2EFAF5D66A05AA1AE9FFE98;
+			remoteInfo = "Showdown Helper Extension iOS";
+		};
 		A7A4E3572F35C6984547B15F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 55720E738704EC8C3C5FF222 /* Project object */;
@@ -41,18 +66,34 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FEDB4804E01B3ACA14669D0A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D6B030470BABA1875D19B626 /* Showdown Helper Extension iOS.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0297005B8ED745566F44593B /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		12000658B5BE8FA9910A46E4 /* Showdown Helper iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Showdown Helper iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Showdown Helper Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E76AF2A426E8773D8A8E7B7 /* icon-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-128.png"; sourceTree = "<group>"; };
 		443824DFE105B1CC61859CCB /* Notices */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Notices; path = WebExtension/Notices; sourceTree = SOURCE_ROOT; };
 		95CC8A891A419C84A36CE0D8 /* bridge.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = bridge.js; sourceTree = "<group>"; };
+		ADDAE67E05FC35BEFA337A88 /* Showdown Helper Extension iOS.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "Showdown Helper Extension iOS.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0B0F2F123E62A0852190043 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
 		B6067626007CFD3F0F1EE804 /* Showdown Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Showdown Helper.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB85C68FFE9565837D2D5689 /* PackagedExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackagedExtensionTests.swift; sourceTree = "<group>"; };
 		C005D0B2F3B49AB47840DF27 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		D6E15229C48D0F2A7564F844 /* ShowdownHelperMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowdownHelperMobileApp.swift; sourceTree = "<group>"; };
 		EBCD5BC71D3DAAA26C0D545C /* ShowdownHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowdownHelperApp.swift; sourceTree = "<group>"; };
+		F4EEFF155E727B1E0B44CA7C /* Showdown Helper Mobile Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "Showdown Helper Mobile Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7332CB232B627FCC2C6DCFE /* tooltip.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = tooltip.css; sourceTree = "<group>"; };
 		FF403D3DE5CBAA6326C2D1DD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -64,6 +105,8 @@
 				443824DFE105B1CC61859CCB /* Notices */,
 				598AC0315927DE33AC90CA5B /* Extension */,
 				EE2237339B307A6755A96A20 /* Host */,
+				739CB1B0534EEF21CFBB4875 /* Mobile */,
+				A222CE3DF4758231FE38E7C4 /* MobileHost */,
 				76BF800A2C47A4A349151564 /* WebExtension */,
 				68963302A4881155A2D9C2F0 /* Products */,
 			);
@@ -81,10 +124,22 @@
 		68963302A4881155A2D9C2F0 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				ADDAE67E05FC35BEFA337A88 /* Showdown Helper Extension iOS.appex */,
 				2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */,
+				12000658B5BE8FA9910A46E4 /* Showdown Helper iOS.app */,
+				F4EEFF155E727B1E0B44CA7C /* Showdown Helper Mobile Tests.xctest */,
 				B6067626007CFD3F0F1EE804 /* Showdown Helper.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		739CB1B0534EEF21CFBB4875 /* Mobile */ = {
+			isa = PBXGroup;
+			children = (
+				BB85C68FFE9565837D2D5689 /* PackagedExtensionTests.swift */,
+			);
+			name = Mobile;
+			path = tests/Mobile;
 			sourceTree = "<group>";
 		};
 		76BF800A2C47A4A349151564 /* WebExtension */ = {
@@ -97,6 +152,15 @@
 				F7332CB232B627FCC2C6DCFE /* tooltip.css */,
 			);
 			path = WebExtension;
+			sourceTree = "<group>";
+		};
+		A222CE3DF4758231FE38E7C4 /* MobileHost */ = {
+			isa = PBXGroup;
+			children = (
+				D6E15229C48D0F2A7564F844 /* ShowdownHelperMobileApp.swift */,
+			);
+			name = MobileHost;
+			path = Native/MobileHost;
 			sourceTree = "<group>";
 		};
 		EE2237339B307A6755A96A20 /* Host */ = {
@@ -112,6 +176,26 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		72E5AF60E7412F622D976269 /* Showdown Helper iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F95E2ED1DFCFF472682E3B2 /* Build configuration list for PBXNativeTarget "Showdown Helper iOS" */;
+			buildPhases = (
+				ABE3E4C56D3F128F803A2982 /* Sources */,
+				4338D940007E4B8F611F1503 /* Resources */,
+				FEDB4804E01B3ACA14669D0A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1380B6256C46664DA2B1C16E /* PBXTargetDependency */,
+			);
+			name = "Showdown Helper iOS";
+			packageProductDependencies = (
+			);
+			productName = "Showdown Helper iOS";
+			productReference = 12000658B5BE8FA9910A46E4 /* Showdown Helper iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
 		A2883924B8FF47119F0C6083 /* Showdown Helper Extension */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9C71C3B4BAEFBF2121553DE2 /* Build configuration list for PBXNativeTarget "Showdown Helper Extension" */;
@@ -128,6 +212,24 @@
 			);
 			productName = "Showdown Helper Extension";
 			productReference = 2BEC7BF44AD95353A0C3FCB0 /* Showdown Helper Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B2EFAF5D66A05AA1AE9FFE98 /* Showdown Helper Extension iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E16946FE0D8777EBE9CAAFA3 /* Build configuration list for PBXNativeTarget "Showdown Helper Extension iOS" */;
+			buildPhases = (
+				021CAB59F370BF07F3263B35 /* Sources */,
+				350E1E04C7DB05AD3A7B2860 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Showdown Helper Extension iOS";
+			packageProductDependencies = (
+			);
+			productName = "Showdown Helper Extension iOS";
+			productReference = ADDAE67E05FC35BEFA337A88 /* Showdown Helper Extension iOS.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		C643A33C8E30F193CFE2567F /* Showdown Helper */ = {
@@ -150,6 +252,24 @@
 			productReference = B6067626007CFD3F0F1EE804 /* Showdown Helper.app */;
 			productType = "com.apple.product-type.application";
 		};
+		C912D3ED845B8FCBF08F6434 /* Showdown Helper Mobile Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A9597F923467B75380C25A9 /* Build configuration list for PBXNativeTarget "Showdown Helper Mobile Tests" */;
+			buildPhases = (
+				F9305C599DD8AF9C01510BE8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E82AD873D0623B1639555CF7 /* PBXTargetDependency */,
+			);
+			name = "Showdown Helper Mobile Tests";
+			packageProductDependencies = (
+			);
+			productName = "Showdown Helper Mobile Tests";
+			productReference = F4EEFF155E727B1E0B44CA7C /* Showdown Helper Mobile Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -159,11 +279,23 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					72E5AF60E7412F622D976269 = {
+						DevelopmentTeam = F54NBB76Q7;
+						ProvisioningStyle = Automatic;
+					};
 					A2883924B8FF47119F0C6083 = {
 						DevelopmentTeam = F54NBB76Q7;
 						ProvisioningStyle = Automatic;
 					};
+					B2EFAF5D66A05AA1AE9FFE98 = {
+						DevelopmentTeam = F54NBB76Q7;
+						ProvisioningStyle = Automatic;
+					};
 					C643A33C8E30F193CFE2567F = {
+						DevelopmentTeam = F54NBB76Q7;
+						ProvisioningStyle = Automatic;
+					};
+					C912D3ED845B8FCBF08F6434 = {
 						DevelopmentTeam = F54NBB76Q7;
 						ProvisioningStyle = Automatic;
 					};
@@ -185,11 +317,35 @@
 			targets = (
 				C643A33C8E30F193CFE2567F /* Showdown Helper */,
 				A2883924B8FF47119F0C6083 /* Showdown Helper Extension */,
+				72E5AF60E7412F622D976269 /* Showdown Helper iOS */,
+				B2EFAF5D66A05AA1AE9FFE98 /* Showdown Helper Extension iOS */,
+				C912D3ED845B8FCBF08F6434 /* Showdown Helper Mobile Tests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		350E1E04C7DB05AD3A7B2860 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4C08AA75AB278C32B37535F /* Notices in Resources */,
+				CB9B4EB570E6FBF881B82199 /* bridge.js in Resources */,
+				13BB3A6572249BB457D987BB /* content.js in Resources */,
+				1A116376AEB6E4413454681D /* icon-128.png in Resources */,
+				98EA061F0AB6208F8ABF6693 /* manifest.json in Resources */,
+				C0413361F32DF982FD4869C6 /* tooltip.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4338D940007E4B8F611F1503 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBAFCF7C8AB126ED26AB7FFD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B157BC1E4C2EB551905062CF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -214,6 +370,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		021CAB59F370BF07F3263B35 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				571EEC61421E5130BA447242 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4C3BE3F27512D487FDFCE1E9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -230,9 +394,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		ABE3E4C56D3F128F803A2982 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				987C7718AD43E1FF0F78E4CF /* ShowdownHelperMobileApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9305C599DD8AF9C01510BE8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7201D9A5A76052BA7B8980EF /* PackagedExtensionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		1380B6256C46664DA2B1C16E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B2EFAF5D66A05AA1AE9FFE98 /* Showdown Helper Extension iOS */;
+			targetProxy = 26F8F3135E9063AFE0574AF9 /* PBXContainerItemProxy */;
+		};
+		E82AD873D0623B1639555CF7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 72E5AF60E7412F622D976269 /* Showdown Helper iOS */;
+			targetProxy = 17BC4C477C650CD58201B751 /* PBXContainerItemProxy */;
+		};
 		E9B29766F509A99654814FA5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A2883924B8FF47119F0C6083 /* Showdown Helper Extension */;
@@ -305,6 +495,46 @@
 			};
 			name = Debug;
 		};
+		8E90889BB90C54617D61375C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper.MobileTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Showdown Helper iOS.app/Showdown Helper iOS";
+			};
+			name = Debug;
+		};
+		92F7F6F657E2E2131613A16D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Native/MobileHost/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		97350DB4C4FC8BD00FE73ADE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -344,8 +574,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = F54NBB76Q7;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -363,16 +593,94 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B566BE00676A7353BE1B61F7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper.MobileTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Showdown Helper iOS.app/Showdown Helper iOS";
+			};
+			name = Release;
+		};
+		B8DE150D60057D2685DCC80E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMPRESS_PNG_FILES = NO;
+				INFOPLIST_FILE = Native/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper.Extension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRIP_PNG_TEXT = NO;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B939AAE40B18176E72CC05D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMPRESS_PNG_FILES = NO;
+				INFOPLIST_FILE = Native/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper.Extension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRIP_PNG_TEXT = NO;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BA0D23B4E47FA495FF14D686 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Native/MobileHost/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hughbroome.ShowdownHelper;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -415,8 +723,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = F54NBB76Q7;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -428,12 +736,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -452,6 +760,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		2F95E2ED1DFCFF472682E3B2 /* Build configuration list for PBXNativeTarget "Showdown Helper iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0D23B4E47FA495FF14D686 /* Debug */,
+				92F7F6F657E2E2131613A16D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		82384503631A1CB62380BB16 /* Build configuration list for PBXNativeTarget "Showdown Helper" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -461,11 +778,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		8A9597F923467B75380C25A9 /* Build configuration list for PBXNativeTarget "Showdown Helper Mobile Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E90889BB90C54617D61375C /* Debug */,
+				B566BE00676A7353BE1B61F7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		9C71C3B4BAEFBF2121553DE2 /* Build configuration list for PBXNativeTarget "Showdown Helper Extension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2280210A9D4953A7E717E052 /* Debug */,
 				52F91375F2B88E1940C9A01F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E16946FE0D8777EBE9CAAFA3 /* Build configuration list for PBXNativeTarget "Showdown Helper Extension iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8DE150D60057D2685DCC80E /* Debug */,
+				B939AAE40B18176E72CC05D6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
